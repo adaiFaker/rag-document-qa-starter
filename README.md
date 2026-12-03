@@ -8,6 +8,22 @@ What it does: ingest your existing documents (Markdown/TXT), embed, retrieve, an
 
 Most RAG demos are cherry-picked. This one ships with a repeatable evaluation: a question set, automatic scoring, and a pass/fail threshold (85% top-5 hit-rate). Run it on every prompt/parameter change and you have regression protection — the difference between a demo and a deliverable.
 
+## Eval Results (30-question harness, mock mode)
+
+```
+Questions: 30
+Retrieval hit-rate (top-5 contains expected doc): 30/30 (100%)
+Keyword coverage: 30/30 (100%)
+Delivery threshold: >= 85% hit-rate
+```
+
+Sample questions from the set: 婚假多少天 · 高铁票可以报销吗 · 哪些数据是机密级 · 远程办公怎么审批 —
+covers HR policy, reimbursement, IT security, and hybrid-work topics, including paraphrased
+variants (e.g. 入职满五年年假是多少 → same policy doc as 年假有几天).
+
+See eval/report.txt for the full report. In a client engagement the same harness runs
+against YOUR documents and is included in the delivery report.
+
 ## Quick start (no API key needed)
 
 ```bash
