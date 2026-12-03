@@ -1,0 +1,6 @@
+# 运行数据与私有文件不入库
+config.json
+data/
+hn-pitch.md
+node_modules/
+*.log

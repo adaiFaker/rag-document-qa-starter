@@ -1,0 +1,50 @@
+# rag-document-qa-starter
+
+A zero-dependency starter for shipping a **document-QA system with evidence** — not vibes.
+
+What it does: ingest your existing documents (Markdown/TXT), embed, retrieve, and answer with citations — plus an **eval harness that scores retrieval hit-rate and keyword coverage on 30 real questions**, so you get a report, not a demo.
+
+## Why the eval harness matters
+
+Most RAG demos are cherry-picked. This one ships with a repeatable evaluation: a question set, automatic scoring, and a pass/fail threshold (85% top-5 hit-rate). Run it on every prompt/parameter change and you have regression protection — the difference between a demo and a deliverable.
+
+## Quick start (no API key needed)
+
+```bash
+node ingest.js docs          # chunk + embed docs into data/store.json (MOCK mode)
+node ask.js "婚假多少天"      # retrieve top-K chunks with similarity scores
+node eval.js                 # 30-question eval report
+```
+
+MOCK mode uses a hashed bag-of-words embedder — good enough to validate the whole pipeline end-to-end (chunking → retrieval → eval) without any API key. Chinese-friendly: CJK text is tokenized per-character.
+
+## Real mode
+
+Copy `config.example.json` to `config.json`, fill in any OpenAI-compatible endpoint:
+
+```json
+{
+  "mock": false,
+  "baseUrl": "https://api.your-provider.com/v1",
+  "apiKey": "sk-...",
+  "embedModel": "text-embedding-3-small",
+  "chatModel": "gpt-4o-mini",
+  "topK": 5
+}
+```
+
+Real mode additionally synthesizes a cited answer through the chat model.
+
+## Layout
+
+- `rag.js` — shared lib: chunking, embeddings, vector store, retrieval
+- `ingest.js` — build the store from a docs directory
+- `ask.js` — query the store (top-K with similarity)
+- `eval.js` — run the question set, produce the report
+- `eval/questions.json` — the question set (edit to your domain)
+- `docs/` — sample company FAQ used by the default eval
+- Zero npm dependencies. Node ≥ 18.
+
+## License
+
+MIT

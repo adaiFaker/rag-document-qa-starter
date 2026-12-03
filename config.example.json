@@ -1,0 +1,8 @@
+{
+  "mock": true,
+  "baseUrl": "https://api.example.com/v1",
+  "apiKey": "",
+  "embedModel": "text-embedding-3-small",
+  "chatModel": "gpt-4o-mini",
+  "topK": 5
+}

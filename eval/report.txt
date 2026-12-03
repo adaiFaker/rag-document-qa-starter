@@ -1,0 +1,37 @@
+RAG 评估报告 · 2026-12-02T10:04:01
+模式: MOCK · 模型: mock · topK: 5
+问题数: 30
+检索命中 (top-5 含期望文档): 30/30 (100%)
+关键词覆盖 (≥半数命中): 30/30 (100%)
+交付阈值参考: 命中率 ≥ 85% 为合格线（Document Starter 报告口径）
+
+[OK] kw:1/1 | 年假有几天 | 命中来源: company-faq.md
+[OK] kw:1/1 | 入职满五年年假是多少 | 命中来源: company-faq.md
+[OK] kw:1/1 | 婚假多少天 | 命中来源: company-faq.md
+[OK] kw:1/1 | 产假多少天 | 命中来源: company-faq.md
+[OK] kw:1/1 | 陪产假多少天 | 命中来源: company-faq.md
+[OK] kw:2/2 | 年假可以结转到明年吗 | 命中来源: company-faq.md
+[OK] kw:1/1 | 病假需要什么证明 | 命中来源: company-faq.md
+[OK] kw:1/1 | 请年假要提前几天申请 | 命中来源: company-faq.md
+[OK] kw:1/1 | 高铁票可以报销吗 | 命中来源: company-faq.md
+[OK] kw:1/1 | 机票需要提前几天订 | 命中来源: company-faq.md
+[OK] kw:1/1 | 一线城市住宿报销上限多少 | 命中来源: company-faq.md
+[OK] kw:1/1 | 其他城市住宿上限多少 | 命中来源: company-faq.md
+[OK] kw:1/1 | 餐补每天多少钱 | 命中来源: company-faq.md
+[OK] kw:1/1 | 报销单每月几号前提交 | 命中来源: company-faq.md
+[OK] kw:1/1 | 报销款什么时候到账 | 命中来源: company-faq.md
+[OK] kw:1/1 | 餐补要发票吗 | 命中来源: company-faq.md
+[OK] kw:1/1 | 发票抬头要写什么 | 命中来源: company-faq.md
+[OK] kw:1/1 | 多少钱以上的报销需要 CFO 签批 | 命中来源: company-faq.md
+[OK] kw:1/1 | 开发者发的笔记本什么配置 | 命中来源: company-faq.md
+[OK] kw:1/1 | 笔记本几年可以换新 | 命中来源: company-faq.md
+[OK] kw:1/1 | 可以自己装 VPN 吗 | 命中来源: company-faq.md
+[OK] kw:1/1 | 访问生产环境有什么要求 | 命中来源: company-faq.md
+[OK] kw:1/1 | 密码多久强制更换 | 命中来源: company-faq.md
+[OK] kw:1/1 | 哪些数据是机密级 | 命中来源: company-faq.md
+[OK] kw:1/1 | 违反数据安全条例会怎样 | 命中来源: company-faq.md
+[OK] kw:1/1 | 工作时间是几点到几点 | 命中来源: company-faq.md
+[OK] kw:1/1 | 工作时间可以弹性多久 | 命中来源: company-faq.md
+[OK] kw:1/1 | 每月可以申请几天远程办公 | 命中来源: company-faq.md
+[OK] kw:1/1 | 迟到会罚款吗 | 命中来源: company-faq.md
+[OK] kw:1/1 | 远程办公怎么审批 | 命中来源: company-faq.md
