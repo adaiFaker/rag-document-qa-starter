@@ -21,14 +21,25 @@ MOCK 模式用哈希词袋向量，无需任何密钥即可端到端跑通（切
 ## 真实模式
 复制 `config.example.json` 为 `config.json`，填入任意 OpenAI 兼容端点即可切换真实 embedding + 带引用的答案生成。
 
-## 评测结果（30 题，MOCK 模式）
+## 评测结果（30 题，真实 embedding）
 
 ```
+模式: REAL · 向量模型: bge-m3（本地 Ollama）· topK: 5
 问题数: 30
 检索命中率 (top-5 含期望文档): 30/30 (100%)
 关键词覆盖率: 30/30 (100%)
 交付合格线: 命中率 >= 85%
 ```
+
+本地零成本复现（无需任何 API 密钥，数据不出本机）：
+
+```bash
+ollama pull bge-m3
+# config.json: {"mock": false, "baseUrl": "http://127.0.0.1:11434/v1", "apiKey": "ollama", "embedModel": "bge-m3"}
+node ingest.js docs && node eval.js
+```
+
+向量化与检索全部在本地完成——适合不能把文档发给第三方 API 的场景。
 
 样例问题：婚假多少天 · 高铁票可以报销吗 · 哪些数据是机密级 · 远程办公怎么审批
 （覆盖人事、报销、IT 安全、混合办公，含改写变体）。完整报告见 `eval/report.txt`。
