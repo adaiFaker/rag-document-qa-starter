@@ -1,37 +1,85 @@
-RAG 评估报告 · 2026-12-04T09:11:41
-模式: REAL · 模型: bge-m3 · topK: 5
-问题数: 30
-检索命中 (top-5 含期望文档): 30/30 (100%)
-关键词覆盖 (≥半数命中): 30/30 (100%)
+RAG 评估报告 · 2026-12-04T20:46:57
+模式: REAL · 模型: bge-m3 · topK: 3 · 拒答阈值 minScore: 0.5
+语料: 12 个分块 / 12 份文档
+
+有答案问题: 47
+检索命中 (top-3 含期望文档): 47/47 (100%)
+top-1 精确命中 (首选即正确文档): 44/47 (94%)
+关键词覆盖 (≥半数命中): 47/47 (100%)
+top-1 相似度分布: min 0.470 / 中位 0.650 / max 0.755
+
+无答案问题: 5
+正确拒答 (top-1 相似度 < 0.5): 1/5 (20%)
+top-1 相似度分布: min 0.493 / 中位 0.561 / max 0.658
+
+--- 拒答阈值扫描（阈值 ↑ 拒答更准，但会误拒有答案的问题）---
+阈值 0.40 → 正确拒答 0/5 · 误拒有答案题 0/47
+阈值 0.45 → 正确拒答 0/5 · 误拒有答案题 0/47
+阈值 0.50 → 正确拒答 1/5 · 误拒有答案题 1/47
+阈值 0.55 → 正确拒答 2/5 · 误拒有答案题 1/47
+阈值 0.60 → 正确拒答 3/5 · 误拒有答案题 8/47
+阈值 0.65 → 正确拒答 4/5 · 误拒有答案题 24/47
+阈值 0.70 → 正确拒答 5/5 · 误拒有答案题 38/47
+阈值 0.75 → 正确拒答 5/5 · 误拒有答案题 45/47
+阈值 0.80 → 正确拒答 5/5 · 误拒有答案题 47/47
+结论: 两类问题的相似度分布重叠（有答案最低分 ≤ 无答案最高分），单一相似度阈值无法同时满足「拒答」与「不误拒」。本语料在零误拒前提下最高只能拒答 0/5。生产方案需二阶段校验：① 交叉编码器重排后判定；② 用 LLM 对 top-3 片段做「能否回答」判定；③ 答案生成后做引用一致性校验。
 交付阈值参考: 命中率 ≥ 85% 为合格线（Document Starter 报告口径）
 
-[OK] kw:1/1 | 年假有几天 | 命中来源: company-faq.md
-[OK] kw:1/1 | 入职满五年年假是多少 | 命中来源: company-faq.md
-[OK] kw:1/1 | 婚假多少天 | 命中来源: company-faq.md
-[OK] kw:1/1 | 产假多少天 | 命中来源: company-faq.md
-[OK] kw:1/1 | 陪产假多少天 | 命中来源: company-faq.md
-[OK] kw:2/2 | 年假可以结转到明年吗 | 命中来源: company-faq.md
-[OK] kw:1/1 | 病假需要什么证明 | 命中来源: company-faq.md
-[OK] kw:1/1 | 请年假要提前几天申请 | 命中来源: company-faq.md
-[OK] kw:1/1 | 高铁票可以报销吗 | 命中来源: company-faq.md
-[OK] kw:1/1 | 机票需要提前几天订 | 命中来源: company-faq.md
-[OK] kw:1/1 | 一线城市住宿报销上限多少 | 命中来源: company-faq.md
-[OK] kw:1/1 | 其他城市住宿上限多少 | 命中来源: company-faq.md
-[OK] kw:1/1 | 餐补每天多少钱 | 命中来源: company-faq.md
-[OK] kw:1/1 | 报销单每月几号前提交 | 命中来源: company-faq.md
-[OK] kw:1/1 | 报销款什么时候到账 | 命中来源: company-faq.md
-[OK] kw:1/1 | 餐补要发票吗 | 命中来源: company-faq.md
-[OK] kw:1/1 | 发票抬头要写什么 | 命中来源: company-faq.md
-[OK] kw:1/1 | 多少钱以上的报销需要 CFO 签批 | 命中来源: company-faq.md
-[OK] kw:1/1 | 开发者发的笔记本什么配置 | 命中来源: company-faq.md
-[OK] kw:1/1 | 笔记本几年可以换新 | 命中来源: company-faq.md
-[OK] kw:1/1 | 可以自己装 VPN 吗 | 命中来源: company-faq.md
-[OK] kw:1/1 | 访问生产环境有什么要求 | 命中来源: company-faq.md
-[OK] kw:1/1 | 密码多久强制更换 | 命中来源: company-faq.md
-[OK] kw:1/1 | 哪些数据是机密级 | 命中来源: company-faq.md
-[OK] kw:1/1 | 违反数据安全条例会怎样 | 命中来源: company-faq.md
-[OK] kw:1/1 | 工作时间是几点到几点 | 命中来源: company-faq.md
-[OK] kw:1/1 | 工作时间可以弹性多久 | 命中来源: company-faq.md
-[OK] kw:1/1 | 每月可以申请几天远程办公 | 命中来源: company-faq.md
-[OK] kw:1/1 | 迟到会罚款吗 | 命中来源: company-faq.md
-[OK] kw:1/1 | 远程办公怎么审批 | 命中来源: company-faq.md
+[OK] kw:1/1 | 年假有几天 | top1=0.726 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 入职满五年年假是多少 | top1=0.707 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 婚假多少天 | top1=0.697 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 产假多少天 | top1=0.689 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 陪产假多少天 | top1=0.624 | 命中来源: hr-policy.md
+[OK] kw:2/2 | 年假可以结转到明年吗 | top1=0.694 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 病假需要什么证明 | top1=0.615 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 请年假要提前几天申请 | top1=0.741 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 请两天假需要谁审批 | top1=0.660 | 命中来源: hr-policy.md
+[OK] kw:1/1 | 连续请五天以上的假要报备吗 | top1=0.692 | 命中来源: hr-policy.md
+[OK] kw:2/2 | 高铁票可以报销吗 | top1=0.695 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 机票需要提前几天订 | top1=0.671 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 一线城市住宿报销上限多少 | top1=0.668 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 其他城市住宿上限多少 | top1=0.575 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 餐补每天多少钱 | top1=0.593 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 报销单每月几号前提交 | top1=0.670 | 命中来源: reimbursement.md
+[OK] kw:2/2 | 报销款什么时候到账 | top1=0.650 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 餐补要发票吗 | top1=0.623 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 发票抬头要写什么 | top1=0.470 | 命中来源: reimbursement.md
+[OK] kw:2/2 | 多少钱以上的报销需要 CFO 签批 | top1=0.630 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 出差申请要提前多久提交 | top1=0.696 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 加班打车能报销多少 | top1=0.705 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 开发者发的笔记本什么配置 | top1=0.592 | 命中来源: it-security.md
+[OK] kw:1/1 | 笔记本几年可以换新 | top1=0.620 | 命中来源: it-security.md
+[OK] kw:2/2 | 可以自己装 VPN 吗 | top1=0.584 | 命中来源: it-security.md
+[OK] kw:1/1 | 访问生产环境有什么要求 | top1=0.608 | 命中来源: it-security.md
+[OK] kw:1/1 | 密码多久强制更换 | top1=0.606 | 命中来源: it-security.md
+[OK] kw:2/2 | 哪些数据是机密级 | top1=0.554 | 命中来源: it-security.md
+[OK] kw:2/2 | 违反数据安全条例会怎样 | top1=0.559 | 命中来源: it-security.md
+[OK] kw:1/1 | 笔记本丢了多久内要上报 | top1=0.650 | 命中来源: it-security.md
+[OK] kw:2/2 | 能把密钥提交到代码仓库吗 | top1=0.611 | 命中来源: ip-open-source.md
+[OK] kw:2/2 | 工作时间是几点到几点 | top1=0.660 | 命中来源: office-facilities.md
+[OK] kw:1/1 | 工作时间可以弹性多久 | top1=0.633 | 命中来源: remote-work.md
+[OK] kw:1/1 | 每月可以申请几天远程办公 | top1=0.754 | 命中来源: remote-work.md
+[OK] kw:2/2 | 迟到会罚款吗 | top1=0.592 | 命中来源: reimbursement.md
+[OK] kw:1/1 | 远程办公怎么审批 | top1=0.686 | 命中来源: remote-work.md
+[OK] kw:2/2 | 远程办公期间必须在线的时段 | top1=0.719 | 命中来源: remote-work.md
+[OK] kw:2/2 | 周末加班能换调休吗 | top1=0.613 | 命中来源: remote-work.md
+[OK] kw:1/1 | 试用期工资是转正的多少 | top1=0.687 | 命中来源: hiring-onboarding.md
+[OK] kw:1/1 | 内部推荐成功有奖金吗 | top1=0.617 | 命中来源: hiring-onboarding.md
+[OK] kw:1/1 | 学习基金一年多少钱 | top1=0.661 | 命中来源: training.md
+[OK] kw:1/1 | 公积金缴存比例是多少 | top1=0.629 | 命中来源: social-insurance.md
+[OK] kw:2/2 | S 档绩效调薪幅度是多少 | top1=0.755 | 命中来源: performance.md
+[OK] kw:1/1 | 离职要提前多久申请 | top1=0.725 | 命中来源: offboarding.md
+[OK] kw:1/1 | 会议室单次最长能订多久 | top1=0.618 | 命中来源: office-facilities.md
+[OK] kw:1/1 | 团建预算每人多少 | top1=0.706 | 命中来源: team-building.md
+[OK] kw:2/2 | 能用 GPL 许可证的库吗 | top1=0.620 | 命中来源: ip-open-source.md
+[FAIL] 拒答 | 年终奖发几个月 | top1=0.605 | 误命中: hr-policy.md
+[FAIL] 拒答 | 公司有育儿假吗 | top1=0.658 | 误命中: hr-policy.md
+[OK] 拒答 | 员工股票期权怎么行权 | top1=0.493 | 误命中: offboarding.md
+[FAIL] 拒答 | 公司提供班车吗 | top1=0.510 | 误命中: reimbursement.md
+[FAIL] 拒答 | 每年体检怎么安排 | top1=0.561 | 误命中: social-insurance.md
+
+--- 失败用例 ---
+拒答失败: 年终奖发几个月 (top1=0.605, hr-policy.md)
+拒答失败: 公司有育儿假吗 (top1=0.658, hr-policy.md)
+拒答失败: 公司提供班车吗 (top1=0.510, reimbursement.md)
+拒答失败: 每年体检怎么安排 (top1=0.561, social-insurance.md)
