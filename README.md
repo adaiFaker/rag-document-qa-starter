@@ -1,5 +1,7 @@
 # rag-document-qa-starter
 
+> 中文说明（含人民币报价）：[README.zh-CN.md](README.zh-CN.md)
+
 A zero-dependency starter for shipping a **document-QA system with evidence** — not vibes.
 
 What it does: ingest your existing documents (Markdown/TXT), embed, retrieve, and answer with citations — plus an **eval harness that scores retrieval hit-rate and keyword coverage on 30 real questions**, so you get a report, not a demo.
@@ -70,6 +72,6 @@ MIT
 I deliver this as a fixed-price engagement: **Document Starter — $750, one week** — your docs ingested, retrieval + cited answers wired into the LLM stack you already pay for, plus a 30-question eval report on your real questions.
 
 - AI Workflow Audit — $1,500 (build/don't-build list for LLM in your workflow)
-- Build Sprint — $3,000–5,000 (production delivery with evals and monitoring)
+- Build Sprint — $2,500–4,000 (production delivery with evals and monitoring)
 
 Contact: oulookji@outlook.com · UTC+8, flexible overlap with US/EU hours.
