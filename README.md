@@ -10,14 +10,26 @@ What it does: ingest your existing documents (Markdown/TXT), embed, retrieve, an
 
 Most RAG demos are cherry-picked. This one ships with a repeatable evaluation: a question set, automatic scoring, and a pass/fail threshold (85% top-5 hit-rate). Run it on every prompt/parameter change and you have regression protection — the difference between a demo and a deliverable.
 
-## Eval Results (30-question harness, mock mode)
+## Eval Results (30-question harness, REAL embeddings)
 
 ```
+Mode: REAL · embedding model: bge-m3 (local, Ollama) · topK: 5
 Questions: 30
 Retrieval hit-rate (top-5 contains expected doc): 30/30 (100%)
 Keyword coverage: 30/30 (100%)
 Delivery threshold: >= 85% hit-rate
 ```
+
+Reproduce it locally with zero API cost — the whole stack runs on your machine:
+
+```bash
+ollama pull bge-m3         # 1.2 GB multilingual embedding model
+# config.json: {"mock": false, "baseUrl": "http://127.0.0.1:11434/v1", "apiKey": "ollama", "embedModel": "bge-m3"}
+node ingest.js docs && node eval.js
+```
+
+Data never leaves your machine: embeddings and retrieval are computed locally, so the same
+setup works for documents you cannot send to a third-party API.
 
 Sample questions from the set: 婚假多少天 · 高铁票可以报销吗 · 哪些数据是机密级 · 远程办公怎么审批 —
 covers HR policy, reimbursement, IT security, and hybrid-work topics, including paraphrased
@@ -29,7 +41,7 @@ against YOUR documents and is included in the delivery report.
 ## Quick start (no API key needed)
 
 ```bash
-node ingest.js docs          # chunk + embed docs into data/store.json (MOCK mode)
+node ingest.js docs          # chunk + embed docs into data/store.json (MOCK mode by default)
 node ask.js "婚假多少天"      # retrieve top-K chunks with similarity scores
 node eval.js                 # 30-question eval report
 ```
