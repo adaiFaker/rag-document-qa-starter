@@ -64,3 +64,12 @@ Real mode additionally synthesizes a cited answer through the chat model.
 ## License
 
 MIT
+
+## Need this for your own documents?
+
+I deliver this as a fixed-price engagement: **Document Starter — $750, one week** — your docs ingested, retrieval + cited answers wired into the LLM stack you already pay for, plus a 30-question eval report on your real questions.
+
+- AI Workflow Audit — $1,500 (build/don't-build list for LLM in your workflow)
+- Build Sprint — $3,000–5,000 (production delivery with evals and monitoring)
+
+Contact: oulookji@outlook.com · UTC+8, flexible overlap with US/EU hours.
